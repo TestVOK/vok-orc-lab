@@ -13,5 +13,6 @@ test('matching reviewed head and clean context allow sync', () => {
   assert.equal(allowed('sync', {clean:true,currentHead:head,reviewedHead:head}), true);
 });
 test('dirty or changed head rejects sync', () => {
-  assert.equal(allowed('sync', {clean:false,currentHead:head,reviewedHead:'b'.repeat(40)}), false);
+  assert.equal(allowed('sync', {clean:false,currentHead:head,reviewedHead:head}), false);
+  assert.equal(allowed('sync', {clean:true,currentHead:head,reviewedHead:'b'.repeat(40)}), false);
 });
